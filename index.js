@@ -2,7 +2,7 @@
     'use strict';
 
 const EXTENSION_NAME = 'ST Phone System';
-    const EXTENSION_FOLDER = 'st-phone-system';
+    const EXTENSION_FOLDER = 'phone-test';
     const BASE_PATH = `/scripts/extensions/third-party/${EXTENSION_FOLDER}`;
 
     // 타임스탬프 기능용 상태 추적
