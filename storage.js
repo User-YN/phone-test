@@ -1,12 +1,14 @@
 /**
  * ST Phone System - IndexedDB Storage Layer
- * localforage를 사용하여 IndexedDB에 데이터를 저장합니다.
+ * IndexedDB에 데이터를 저장합니다.
  * 기존 localStorage 데이터를 자동으로 마이그레이션합니다.
  * 
  * GitHub: phone-test
  */
 
 window.STPhone = window.STPhone || {};
+
+console.log('📱 [ST Phone Storage] storage.js 로드됨');
 
 window.STPhone.Storage = (function() {
     'use strict';
@@ -285,16 +287,6 @@ window.STPhone.Storage = (function() {
         // 메모리 캐시에 즉시 저장
         memoryCache[key] = value;
         
-        // localStorage에도 저장 (폴백)
-        try {
-            localStorage.setItem(key, value);
-        } catch (e) {
-            // localStorage 용량 초과시 무시 (IndexedDB에 저장됨)
-            if (e.name === 'QuotaExceededError') {
-                log('localStorage 용량 초과, IndexedDB만 사용');
-            }
-        }
-        
         // IndexedDB에 비동기 저장 (디바운스)
         scheduleWrite(key, value);
     }
@@ -306,13 +298,6 @@ window.STPhone.Storage = (function() {
     function removeItem(key) {
         // 메모리 캐시에서 삭제
         delete memoryCache[key];
-        
-        // localStorage에서도 삭제
-        try {
-            localStorage.removeItem(key);
-        } catch (e) {
-            // 무시
-        }
         
         // IndexedDB에서 비동기 삭제
         scheduleWrite(key, null);
@@ -415,12 +400,6 @@ window.STPhone.Storage = (function() {
             await setItemToDB(key, value);
         } catch (e) {
             error('비동기 저장 실패:', e);
-        }
-        // localStorage에도 저장 (폴백)
-        try {
-            localStorage.setItem(key, value);
-        } catch (e) {
-            // 무시
         }
     }
 
